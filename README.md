@@ -8,8 +8,12 @@ Fastest Python sigma(X) — sum of divisors — for up to 128 integers below
 2^62. Small factors are stripped with one gcd against a primorial,
 primality is decided by deterministic Miller-Rabin for < 2^64 using
 built-in modular exponentiation, prime powers are caught by square/cube
-root checks, and the remaining composites are split with Pollard-Brent
-rho. Exact integer arithmetic throughout; fully deterministic.
+root checks, close-prime products by a few Fermat steps, and the
+remaining composites are split by Pollard-Brent rho run in batches:
+one walk modulo the product of a small group of composites advances
+every number in the group at once (CRT), with the modulus shrinking as
+items are solved. Exact integer arithmetic throughout; fully
+deterministic. See EXPERIMENTS.md for the measured design choices.
 
 ## Run it
 

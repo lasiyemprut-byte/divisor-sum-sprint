@@ -61,6 +61,14 @@ def test_small_range_vs_oracle():
     assert sigma_all(xs) == [oracle_sigma(x) for x in xs]
 
 
+def test_prime_power_split_pieces_merge():
+    # rho splits 1013**5 as 1013 * 1013**4; exponents must merge.
+    p = 1013
+    assert sigma_all([p**5]) == [1 + p + p**2 + p**3 + p**4 + p**5]
+    q = 1009
+    assert sigma_all([q * q * p]) == [(1 + q + q * q) * (1 + p)]
+
+
 def test_duplicates_and_order():
     assert sigma_all([12, 2, 12, 999999937, 2]) == [28, 3, 28, 999999938, 3]
 
@@ -73,6 +81,7 @@ def test_solve_bytes():
 if __name__ == "__main__":
     test_known()
     test_small_range_vs_oracle()
+    test_prime_power_split_pieces_merge()
     test_duplicates_and_order()
     test_solve_bytes()
     print("all tests passed")
